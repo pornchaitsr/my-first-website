@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แบบทดสอบ — คู่มือเซทสโตร์ Lamayon Coffee</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--or:#ff8400;--te:#2d6162;--gr:#b4bac0;--te2:#1e4445;--or2:#e07500;--bg:#f7f8fa;--white:#ffffff;--text:#1a1a1a;--muted:#6b7280;--border:#e5e7eb;--success:#27500A;--danger:#A32D2D;--warn:#854F0B}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+
+/* NAV */
+.nav{background:var(--te);display:flex;align-items:center;padding:.75rem 1.25rem;gap:1rem;position:sticky;top:0;z-index:10}
+.nav-logo{color:var(--or);font-size:17px;font-weight:500}
+
+/* QUIZ HEADER */
+.quiz-header{background:linear-gradient(135deg,var(--te),var(--te2));border-radius:12px;padding:1.5rem;color:#fff;margin-bottom:1.25rem}
+.quiz-header h2{font-size:20px;font-weight:500;margin-bottom:.25rem}
+.quiz-header p{font-size:13px;opacity:.75}
+
+/* STUDENT INFO */
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem}
+.info-field{display:flex;flex-direction:column;gap:5px}
+.info-field label{font-size:12px;color:var(--muted);font-weight:500}
+.info-field input{border:0.5px solid var(--border);border-radius:8px;padding:.5rem .75rem;font-size:14px;font-family:inherit;color:var(--text);background:var(--white);transition:.15s}
+.info-field input:focus{outline:none;border-color:var(--or)}
+
+/* PROGRESS */
+.prog-wrap{background:rgba(255,255,255,.2);border-radius:20px;height:6px;margin:.75rem 0 .35rem}
+.prog-bar{background:var(--or);height:6px;border-radius:20px;transition:width .4s}
+.prog-text{font-size:12px;opacity:.7}
+
+/* CARD */
+.qcard{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
+.part-badge{display:inline-block;font-size:11px;font-weight:500;padding:2px 9px;border-radius:6px;margin-bottom:.5rem}
+.pb-1{background:#E6F1FB;color:#0C447C}
+.pb-2{background:#EAF3DE;color:#27500A}
+.pb-3{background:#FAEEDA;color:#633806}
+.q-num{font-size:12px;color:var(--muted);margin-bottom:.3rem}
+.q-text{font-size:15px;font-weight:500;line-height:1.55;margin-bottom:.85rem}
+.choices{display:flex;flex-direction:column;gap:7px}
+.cbtn{background:var(--white);border:0.5px solid var(--border);border-radius:8px;padding:.55rem 1rem;font-size:14px;text-align:left;cursor:pointer;color:var(--text);transition:.15s;font-family:inherit}
+.cbtn:hover{background:#f5f5f5}
+.cbtn.sel{border:1.5px solid var(--or);background:#fff8f0;color:var(--or2)}
+.cbtn.ok{border:1.5px solid var(--success);background:#EAF3DE;color:var(--success)}
+.cbtn.ng{border:1.5px solid var(--danger);background:#FCEBEB;color:var(--danger)}
+.tf-row{display:flex;gap:10px}
+.tfbtn{flex:1;padding:.65rem;border:0.5px solid var(--border);border-radius:8px;font-size:15px;cursor:pointer;background:var(--white);color:var(--text);font-family:inherit;font-weight:500;transition:.15s}
+.tfbtn:hover{background:#f5f5f5}
+.tfbtn.sel{border:1.5px solid var(--or);background:#fff8f0;color:var(--or2)}
+.tfbtn.ok{border:1.5px solid var(--success);background:#EAF3DE;color:var(--success)}
+.tfbtn.ng{border:1.5px solid var(--danger);background:#FCEBEB;color:var(--danger)}
+.short-ta{width:100%;border:0.5px solid var(--border);border-radius:8px;padding:.65rem .85rem;font-size:14px;font-family:inherit;color:var(--text);background:var(--white);resize:vertical;min-height:80px;line-height:1.5}
+.short-ta:focus{outline:none;border-color:var(--or)}
+.fb{margin-top:.65rem;padding:.65rem .9rem;border-radius:8px;font-size:13px;line-height:1.5;display:none}
+.fb.show{display:block}
+.fb-ok{background:#EAF3DE;color:var(--success);border-left:3px solid var(--success)}
+.fb-ng{background:#FCEBEB;color:var(--danger);border-left:3px solid var(--danger)}
+.fb-inf{background:#E6F1FB;color:#0C447C;border-left:3px solid #185FA5}
+.nav-row{display:flex;gap:8px;margin-top:.85rem;justify-content:flex-end}
+.btn{padding:.45rem 1.1rem;border:0.5px solid var(--border);border-radius:8px;font-size:13px;cursor:pointer;background:var(--white);color:var(--text);font-family:inherit;transition:.15s}
+.btn:hover{background:#f5f5f5}
+.btn-or{background:var(--or);border-color:var(--or);color:#fff}
+.btn-or:hover{background:var(--or2);border-color:var(--or2)}
+.btn-te{background:var(--te);border-color:var(--te);color:#fff}
+.btn-te:hover{background:var(--te2);border-color:var(--te2)}
+
+/* RESULT */
+.result-header{background:linear-gradient(135deg,var(--or),var(--or2));border-radius:12px;padding:1.75rem;color:#fff;text-align:center;margin-bottom:1.25rem}
+.score-big{font-size:52px;font-weight:500;line-height:1}
+.score-sub{font-size:15px;opacity:.85;margin:.4rem 0 1rem}
+.grade-pill{display:inline-block;padding:.35rem 1.1rem;border-radius:20px;font-size:14px;font-weight:500;background:rgba(255,255,255,.2);color:#fff}
+.sb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.sb-card{background:var(--white);border:0.5px solid var(--border);border-radius:8px;padding:.75rem;text-align:center}
+.sb-lbl{font-size:11px;color:var(--muted);margin-bottom:.25rem}
+.sb-val{font-size:20px;font-weight:500}
+.review-item{display:flex;align-items:flex-start;gap:8px;padding:.45rem 0;border-bottom:0.5px solid var(--border);font-size:13px}
+.review-item:last-child{border-bottom:none}
+.section-lbl{font-size:14px;font-weight:500;margin:.5rem 0 .65rem;color:var(--text)}
+.page{padding:1.25rem}
+</style>
+</head>
+<body>
+<div class="nav">
+  <span class="nav-logo">☕ Lamayon Coffee</span>
+</div>
+<div class="page" id="page-quiz"></div>
+
+<script>
+const Q=[
+  {no:1,pt:1,tp:"mc",q:"การตั้งค่าปุ่มดับเบิลช็อต (2 Shot) สำหรับเมนูร้อนในเครื่องชงแมนนวล ต้องกดให้ได้ปริมาณน้ำกาแฟเท่าใด?",
+   ch:["A. 30 ml.","B. 45 ml.","C. 90 ml.","D. 120 ml."],ans:"B",ref:"การตั้งค่าเครื่องชงแมนนวล"},
+  {no:2,pt:1,tp:"mc",q:"ตามมาตรฐานการแต่งกายของพนักงานร้าน Lamayon ข้อใดถูกต้อง?",
+   ch:["A. ทาสีเล็บสีอ่อนได้","B. ผู้ชายไว้หนวดสั้นได้","C. กรณีผมยาวถึงบ่าต้องรวบผมให้เรียบร้อย","D. ใส่แหวนได้ 1 วงที่นิ้วกลาง"],ans:"C",ref:"การแต่งกาย"},
+  {no:3,pt:1,tp:"mc",q:"ซิงเกิลช็อต (1 Shot) มาตรฐาน ใช้ผงกาแฟกี่กรัม และได้น้ำกาแฟรวมเครมา เท่าใด?",
+   ch:["A. 8 กรัม / 30 ml.","B. 10 กรัม / 45 ml.","C. 14 กรัม / 60 ml.","D. 18 กรัม / 90 ml."],ans:"B",ref:"ลักษณะการไหลและปริมาณกาแฟ"},
+  {no:4,pt:1,tp:"mc",q:"ดับเบิลช็อต (2 Shot) สำหรับเมนูเย็น มาตรฐานใช้ผงกาแฟกี่กรัม และปริมาณน้ำกาแฟเท่าใด?",
+   ch:["A. 14 กรัม / 90 ml.","B. 16 กรัม / 100 ml.","C. 18 กรัม / 120 ml.","D. 20 กรัม / 150 ml."],ans:"C",ref:"การตั้งค่าปริมาณกาแฟ"},
+  {no:5,pt:1,tp:"mc",q:"อุณหภูมิที่เหมาะสมในการสตีมนมตามมาตรฐานร้าน และห้ามสตีมเกินเท่าใด?",
+   ch:["A. 50–55°C / ห้ามเกิน 60°C","B. 60–65°C / ห้ามเกิน 70°C","C. 65–70°C / ห้ามเกิน 75°C","D. 70–75°C / ห้ามเกิน 80°C"],ans:"B",ref:"การสตีมนม"},
+  {no:6,pt:1,tp:"mc",q:"การบดกาแฟระดับใดที่ทำให้ได้ Perfect Shot?",
+   ch:["A. บดหยาบ","B. บดปานกลาง","C. บดละเอียด","D. บดละเอียดมากที่สุด"],ans:"C",ref:"ปัจจัยที่มีผลต่อรสชาติกาแฟ"},
+  {no:7,pt:1,tp:"mc",q:"ผ้าทำความสะอาดสีขาวในร้าน Lamayon ใช้สำหรับอะไร?",
+   ch:["A. เช็ดพื้น","B. เช็ดอุปกรณ์และเครื่องชง","C. เช็ดแก้ว/จานสำหรับเสิร์ฟลูกค้า","D. ใช้งานทั่วไป"],ans:"C",ref:"ความสะอาดภายในร้าน"},
+  {no:8,pt:1,tp:"mc",q:"เบเกอรีในตู้ Show Cake วันที่ 6–7 ต้องขายในราคาลดเท่าใด?",
+   ch:["A. ลด 10%","B. ลด 20%","C. ลด 30%","D. ลด 50%"],ans:"D",ref:"คู่มือวันหมดอายุเบเกอรี"},
+  {no:9,pt:1,tp:"mc",q:"ขั้นตอนใดในการล้างเครื่องผลิตน้ำแข็งประจำสัปดาห์ที่ถูกต้อง?",
+   ch:["A. ใช้น้ำส้มสายชูล้วน 200 ml. เทในราง กดปุ่ม Clean","B. ผสมน้ำเปล่า 2,000 ml. กับน้ำส้มสายชู 200 ml. เทในราง กดปุ่ม Clean แล้วทิ้งน้ำแข็ง 3 รอบแรก","C. ใช้น้ำร้อน 1,000 ml. เทล้างราง แล้วเปิดใช้งานได้เลย","D. เช็ดด้านในด้วยผ้าแห้ง แล้วกดปุ่ม Clean ทันที"],ans:"B",ref:"ขั้นตอนล้างเครื่องน้ำแข็ง"},
+  {no:10,pt:1,tp:"mc",q:"ขั้นตอนแรกที่พนักงานต้องพูดเมื่อลูกค้าเข้ามาในร้านคืออะไร?",
+   ch:["A. สอบถามระดับความหวาน","B. แนะนำโปรโมชั่นประจำวัน","C. กล่าวทักทายด้วยรอยยิ้ม 'สวัสดีค่ะ รับเครื่องดื่มหรือเมนูอะไรดีคะ?'","D. สอบถามเบอร์โทรสะสมแต้ม"],ans:"C",ref:"Wording รับออเดอร์"},
+  {no:11,pt:2,tp:"tf",q:"ดับเบิลช็อตสำหรับเมนูปั่น ตั้งค่าปริมาณน้ำกาแฟที่ 90 ml.",
+   ans:"ถูก",exp:"เมนูปั่นใช้น้ำกาแฟ 90 ml. (ร้อน 45 ml., เย็น 120 ml., ปั่น 90 ml.)",ref:"การตั้งค่าปริมาณกาแฟ"},
+  {no:12,pt:2,tp:"tf",q:"ฟองนมสำหรับ Cappuccino ควรเนียนนุ่มบางเบาเหมือน Latte",
+   ans:"ผิด",exp:"Latte = ฟองนมเนียนนุ่มบางเบา / Cappuccino = ฟองนมหนากว่าเล็กน้อย",ref:"การสตีมนม"},
+  {no:13,pt:2,tp:"tf",q:"วัตถุดิบประเภทผง เช่น ผงโกโก้ มัทฉะ หลังเปิดใช้แล้วมีอายุ 1–3 เดือน หากเก็บในที่แห้งและปิดสนิท",
+   ans:"ถูก",exp:"วัตถุดิบผงมีอายุ 1–3 เดือนหลังเปิด ควรเก็บในโหลสแตนเลสปิดสนิท",ref:"วันหมดอายุวัตถุดิบผง"},
+  {no:14,pt:2,tp:"tf",q:"ตู้แช่แข็งสำหรับเบเกอรีต้องรักษาอุณหภูมิไว้ที่ 1–4°C",
+   ans:"ผิด",exp:"ตู้แช่แข็งเบเกอรีต้องอยู่ที่ -18°C หรือต่ำกว่า (ตู้แช่เย็นวัตถุดิบ 1–4°C)",ref:"การจัดเรียงขนมในตู้แช่แข็ง"},
+  {no:15,pt:2,tp:"tf",q:"นมข้นหวานและครีมเหลวในขวดบีบต้องเปลี่ยนขวดบีบและล้างทุกวัน",
+   ans:"ถูก",exp:"นมข้นหวาน ครีมเหลว ต้องเปลี่ยนขวดบีบล้างทุกวัน เพื่อป้องกันวัตถุดิบเสีย",ref:"การเตรียมก่อนเปิดร้าน"},
+  {no:16,pt:3,tp:"short",q:"อธิบายขั้นตอนการสตีมนมตามมาตรฐานร้าน Lamayon อย่างน้อย 5 ขั้นตอน พร้อมระบุอุณหภูมิที่ต้องหยุดสตีม",
+   ans:"1) เติมนมในเหยือกประมาณ 150 ml. (ไม่เกินครึ่งเหยือก)  2) ไล่น้ำ/อากาศในหัวสตีมก่อนใช้  3) จุ่มปลายหัวสตีมใกล้ผิวนม ~0.5–1 ซม. เปิดสตีมให้แรง เพื่อดูดอากาศทำฟองละเอียด  4) จุ่มหัวสตีมลึกลงเมื่อได้ฟองพอประมาณ เอียงเหยือกให้นมหมุนวน  5) หยุดเมื่ออุณหภูมิถึง 60–65°C (ห้ามเกิน 70°C)  6) เคาะเหยือกเบาๆ ไล่ฟองใหญ่ แล้ววนเหยือกให้นมเนียน",
+   cri:"ครบ 5 ขั้นตอน+ระบุอุณหภูมิ = 2 | 3–4 ขั้นตอน = 1 | น้อยกว่า 3 = 0",ref:"การสตีมนม"},
+  {no:17,pt:3,tp:"short",q:"อธิบายความแตกต่างของลักษณะกาแฟเมื่อ 'บดหยาบ' และ 'บดละเอียดเกินไป' และระดับการบดที่ได้ Perfect Shot คือระดับใด?",
+   ans:"บดหยาบ → กาแฟไหลเร็ว รสจืด ไม่มีกลิ่นหอม | บดละเอียดเกินไป → กาแฟไหลช้า/ไม่ไหล รสขม กลิ่นไหม้ | Perfect Shot = บดละเอียด (ปานกลาง–ละเอียด) น้ำกาแฟไหลนิ่ง เข้มข้น หอม",
+   cri:"ตอบถูกทั้ง 3 ส่วน = 2 | ถูก 2 ส่วน = 1 | ถูก 1 หรือน้อยกว่า = 0",ref:"ปัจจัยรสชาติกาแฟ"},
+  {no:18,pt:3,tp:"short",q:"ขั้นตอนมาตรฐานการตั้งค่าปุ่มดับเบิลช็อต (2 Shot) สำหรับเมนูเย็นในเครื่องชงแมนนวลมีอะไรบ้าง?",
+   ans:"1) กดกาแฟ 18 กรัม ใส่ด้ามชง  2) กดปุ่มแมนนวลค้าง  3) ใส่ก้านชงเข้าหัวชง  4) กดปุ่มที่ 2 (เมนูเย็น)  5) กดให้ได้ปริมาณน้ำ 120 ml.  6) กดบันทึกที่ปุ่มแมนนวล",
+   cri:"ครบ 5 ขั้นตอนขึ้นไป = 2 | 3–4 = 1 | น้อยกว่า 3 = 0",ref:"การตั้งค่าเครื่องชงแมนนวล"},
+  {no:19,pt:3,tp:"short",q:"อธิบายวิธีการตวงวัตถุดิบที่อยู่ในภาชนะ (เช่น โหลผงกาแฟ) โดยใช้เครื่องชั่งดิจิตอล เพื่อให้ได้น้ำหนักวัตถุดิบล้วนๆ",
+   ans:"นำภาชนะเปล่า (โหล) มาชั่งก่อน จากนั้นเซ็ตเครื่องชั่งให้เป็น 0 (Tare) แล้วนำวัตถุดิบที่อยู่ในภาชนะมาชั่ง ผลที่แสดงจะเป็นน้ำหนักวัตถุดิบล้วนๆ",
+   cri:"ตอบถูกครบทั้งขั้นตอน Tare = 2 | ตอบได้บางส่วน = 1 | ตอบผิด = 0",ref:"วิธีการนับสต็อก"},
+  {no:20,pt:3,tp:"short",q:"หากอัตราการไหลของกาแฟ 1 Shot ได้ภายใน 10 วินาที และสีกาแฟจางมาก บาริสต้าต้องปรับแก้ไขอย่างไร? เพราะเหตุใด?",
+   ans:"ต้องปรับเครื่องบดให้ละเอียดขึ้น เพราะกาแฟไหลเร็วเกินไป (ใช้เวลา 18–22 วินาที) แสดงว่าผงกาแฟหยาบเกินไปทำให้น้ำไหลผ่านได้เร็ว ส่งผลให้กาแฟจืดและไม่มีกลิ่นหอม",
+   cri:"วินิจฉัยถูก + บอกแนวทางแก้ถูก = 2 | บอกแนวทางแก้ถูกแต่ไม่อธิบายเหตุผล = 1 | ผิด = 0",ref:"ลักษณะการไหลและปริมาณกาแฟ"},
+];
+
+let cur=0, anss=Array(Q.length).fill(null), chkd=Array(Q.length).fill(false), sSc=Array(Q.length).fill(null);
+let studentName="", studentBranch="";
+
+function renderQuiz(){
+  const el=document.getElementById('page-quiz');
+  if(cur===Q.length){renderResult(el);return;}
+  const q=Q[cur]; const pv=Math.round(cur/Q.length*100); const ck=chkd[cur];
+  let h=`<div class="quiz-header">
+    <h2>แบบทดสอบหลังเรียน — คู่มือเซทสโตร์</h2>
+    <p>Lamayon Coffee | สำหรับพนักงานร้านกาแฟสาขาใหม่</p>
+    <div class="prog-wrap"><div class="prog-bar" style="width:${pv}%"></div></div>
+    <span class="prog-text">ข้อที่ ${cur+1} จาก ${Q.length}</span>
+  </div>`;
+
+  if(cur===0){
+    h+=`<div class="info-row">
+      <div class="info-field"><label>ชื่อ-นามสกุล</label><input id="s-name" placeholder="ชื่อ-นามสกุล" value="${studentName}" oninput="studentName=this.value"></div>
+      <div class="info-field"><label>สาขา</label><input id="s-branch" placeholder="เช่น สาขา 01 สงขลา" value="${studentBranch}" oninput="studentBranch=this.value"></div>
+    </div>`;
+  }
+
+  const ptl=q.pt===1?"ส่วนที่ 1: ปรนัย":q.pt===2?"ส่วนที่ 2: ถูก/ผิด":"ส่วนที่ 3: อัตนัย";
+  const ptc=q.pt===1?"pb-1":q.pt===2?"pb-2":"pb-3";
+  h+=`<div class="qcard">
+    <span class="part-badge ${ptc}">${ptl}</span>
+    <div class="q-num">ข้อที่ ${q.no} ${q.pt===3?"(2 คะแนน)":"(1 คะแนน)"} — อ้างอิง: ${q.ref}</div>
+    <div class="q-text">${q.q}</div>`;
+
+  if(q.tp==="mc"){
+    h+=`<div class="choices">`;
+    q.ch.forEach((c,i)=>{
+      const lt=["A","B","C","D"][i];
+      let cl="cbtn";
+      if(ck){if(lt===q.ans)cl+=" ok";else if(anss[cur]===lt)cl+=" ng";}
+      else if(anss[cur]===lt)cl+=" sel";
+      h+=`<button class="${cl}" onclick="pick('${lt}')">${c}</button>`;
+    });
+    h+=`</div>`;
+    if(ck){const ok=anss[cur]===q.ans;h+=`<div class="fb ${ok?"fb-ok":"fb-ng"} show">${ok?"✓ ถูกต้อง":"✗ ไม่ถูกต้อง — เฉลย: ตัวเลือก "+q.ans}</div>`;}
+  }
+  if(q.tp==="tf"){
+    h+=`<div class="tf-row">`;
+    ["ถูก","ผิด"].forEach(v=>{
+      let cl="tfbtn";
+      if(ck){if(v===q.ans)cl+=" ok";else if(anss[cur]===v)cl+=" ng";}
+      else if(anss[cur]===v)cl+=" sel";
+      h+=`<button class="${cl}" onclick="pick('${v}')">${v}</button>`;
+    });
+    h+=`</div>`;
+    if(ck){const ok=anss[cur]===q.ans;h+=`<div class="fb ${ok?"fb-ok":"fb-ng"} show">${ok?"✓ ถูกต้อง":"✗ ไม่ถูกต้อง"} — ${q.exp}</div>`;}
+  }
+  if(q.tp==="short"){
+    h+=`<textarea class="short-ta" id="sta" placeholder="พิมพ์คำตอบที่นี่...">${anss[cur]||""}</textarea>`;
+    if(ck){
+      h+=`<div class="fb fb-inf show"><strong>เฉลย:</strong> ${q.ans}<br><strong>เกณฑ์:</strong> ${q.cri}<br>
+      <strong>ให้คะแนนตัวเอง:</strong>
+      ${[0,1,2].map(s=>`<button onclick="setSc(${s})" style="margin-left:6px;padding:1px 9px;border-radius:5px;border:0.5px solid;cursor:pointer;font-family:inherit;font-size:12px;background:${sSc[cur]===s?"#ff8400":"transparent"};color:${sSc[cur]===s?"#fff":"inherit"}">${s}</button>`).join("")}
+      </div>`;
+    }
+  }
+
+  h+=`<div class="nav-row">`;
+  if(cur>0)h+=`<button class="btn" onclick="nav(-1)">← ก่อนหน้า</button>`;
+  if(!ck&&anss[cur]!==null)h+=`<button class="btn btn-or" onclick="chkAns()">ตรวจคำตอบ</button>`;
+  if(ck)h+=`<button class="btn btn-te" onclick="nav(1)">${cur===Q.length-1?"ดูผลคะแนน →":"ถัดไป →"}</button>`;
+  h+=`</div></div>`;
+  el.innerHTML=h;
+  if(q.tp==="short"){const ta=document.getElementById('sta');if(ta)ta.addEventListener('input',()=>{anss[cur]=ta.value;});}
+}
+
+function pick(v){if(chkd[cur])return;anss[cur]=v;renderQuiz();}
+function chkAns(){const q=Q[cur];if(q.tp==="short"){const ta=document.getElementById('sta');if(ta)anss[cur]=ta.value;}if(anss[cur]===null)return;chkd[cur]=true;renderQuiz();}
+function setSc(s){sSc[cur]=s;renderQuiz();}
+function nav(d){cur=Math.max(0,Math.min(Q.length,cur+d));renderQuiz();}
+
+function calcTotal(){
+  let s=0;
+  Q.forEach((q,i)=>{
+    if(q.tp==="mc"||q.tp==="tf"){if(anss[i]===q.ans)s+=1;}
+    else{if(sSc[i]!==null)s+=sSc[i];}
+  });return s;
+}
+
+function renderResult(el){
+  const t=calcTotal(); const p=Math.round(t/30*100);
+  const g=p>=90?"ดีเยี่ยม ⭐":p>=70?"ดี ✓":p>=50?"ต้องปรับปรุง":"ต้องอบรมซ้ำ";
+  let p1=0,p2=0,p3=0;
+  Q.forEach((q,i)=>{if(q.pt===1&&anss[i]===q.ans)p1++;if(q.pt===2&&anss[i]===q.ans)p2++;if(q.pt===3&&sSc[i])p3+=sSc[i];});
+
+  let rev="";
+  Q.forEach((q,i)=>{
+    const ok=(q.tp==="short")?sSc[i]===2:anss[i]===q.ans;
+    rev+=`<div class="review-item">
+      <span style="color:${ok?"#27500A":"#A32D2D"};font-size:13px;font-weight:500;min-width:14px">${ok?"✓":"✗"}</span>
+      <span style="color:var(--muted)">ข้อ ${q.no}.</span>
+      <span style="flex:1">${q.q.substring(0,55)}${q.q.length>55?"...":""}</span>
+      ${q.tp==="short"?`<span style="color:var(--or);font-size:12px">${sSc[i]??0}/2</span>`:`<span style="font-size:12px;color:${ok?"#27500A":"#A32D2D"}">${ok?"ถูก":"ผิด"}</span>`}
+    </div>`;
+  });
+
+  el.innerHTML=`<div class="result-header">
+    <div class="score-big">${t}</div>
+    <div class="score-sub">จาก 30 คะแนน (${p}%)</div>
+    <span class="grade-pill">${g}</span>
+  </div>
+  <div class="qcard" style="margin-bottom:.5rem">
+    <div class="q-text" style="font-size:14px;margin-bottom:.75rem">ผู้เข้าทดสอบ: <strong>${studentName||"—"}</strong> | สาขา: <strong>${studentBranch||"—"}</strong></div>
+    <div class="sb-grid">
+      <div class="sb-card"><div class="sb-lbl">ส่วนที่ 1: ปรนัย</div><div class="sb-val" style="color:var(--te)">${p1}/10</div></div>
+      <div class="sb-card"><div class="sb-lbl">ส่วนที่ 2: ถูก/ผิด</div><div class="sb-val" style="color:var(--te)">${p2}/5</div></div>
+      <div class="sb-card"><div class="sb-lbl">ส่วนที่ 3: อัตนัย</div><div class="sb-val" style="color:var(--or)">${p3}/15</div></div>
+    </div>
+    <div class="section-lbl">ทบทวนคำตอบ</div>
+    ${rev}
+  </div>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:1rem">
+    <button class="btn btn-te" onclick="resetQuiz()">ทำแบบทดสอบใหม่</button>
+  </div>`;
+}
+
+function resetQuiz(){
+  cur=0;anss=Array(Q.length).fill(null);chkd=Array(Q.length).fill(false);sSc=Array(Q.length).fill(null);studentName="";studentBranch="";
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
